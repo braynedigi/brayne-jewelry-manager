@@ -3,7 +3,7 @@ services:
     app:
         image: 'php:8.2-apache'
         ports:
-            - '80:80'
+            - '${APP_PORT:-80}:80'
         volumes:
             - '.:/var/www/html'
         working_dir: /var/www/html
@@ -14,19 +14,19 @@ services:
             - DB_CONNECTION=mysql
             - DB_HOST=mysql
             - DB_PORT=3306
-            - DB_DATABASE=jewelry_new
-            - DB_USERNAME=sail
-            - DB_PASSWORD=password
+            - DB_DATABASE=${DB_DATABASE}
+            - DB_USERNAME=${DB_USERNAME}
+            - DB_PASSWORD=${DB_PASSWORD}
         command: "sh -c \"a2enmod rewrite &&\n       sed -ri -e 's!/var/www/html!$${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf &&\n       sed -ri -e 's!/var/www/!$${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf &&\n       apache2-foreground\"\n"
     mysql:
         image: 'mysql:8.0'
         ports:
-            - '3306:3306'
+            - '127.0.0.1:${FORWARD_DB_PORT:-3306}:3306'
         environment:
-            MYSQL_ROOT_PASSWORD: password
-            MYSQL_DATABASE: jewelry_new
-            MYSQL_USER: sail
-            MYSQL_PASSWORD: password
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
         volumes:
             - 'mysql_data:/var/lib/mysql'
 volumes:

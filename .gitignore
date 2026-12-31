@@ -1,8 +1,5 @@
 *.log
 .DS_Store
-.env
-.env.backup
-.env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -23,10 +20,22 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
+# Environment and secrets — never commit real values
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.sql
+*.sql.gz
+*.dump
+
 # Additional security and development files
-.env.local
-.env.testing
-.env.staging
 *.cache
 *.tmp
 *.temp
